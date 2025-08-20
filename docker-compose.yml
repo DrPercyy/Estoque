@@ -1,0 +1,55 @@
+version: '3.9'
+
+
+services:
+
+  web:                        # Serviço Django
+
+    build: .                  # Usa o Dockerfile
+
+    command: gunicorn --bind 0.0.0.0:8000 estoque.wsgi:application
+
+    volumes:
+
+      - .:/app:z                # Código do host é montado no container
+      - ./staticfiles:/app/staticfiles
+
+    ports:
+
+      - "8000:8000"           # Porta 8000 disponível no Fedora
+      - "8001:8001"
+
+    env_file:
+
+      - .env                  # Variáveis de ambiente
+
+    depends_on:
+
+      - db
+
+
+  db:                         # Serviço PostgreSQL
+
+    image: postgres:15
+
+    environment:
+
+      POSTGRES_DB: estoque_db
+
+      POSTGRES_USER: estoque_user
+
+      POSTGRES_PASSWORD: senha_forte
+
+    ports:
+
+      - "5432:5432"
+
+    volumes:
+
+      - postgres_data:/var/lib/postgresql/data
+
+
+volumes:
+
+  postgres_data:              # Volume para persistência do banco
+

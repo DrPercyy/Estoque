@@ -1,0 +1,8 @@
+django                  # Framework principal
+
+djangorestframework     # Para criar API REST (futuro)
+
+psycopg2-binary         # Conector Python <-> PostgreSQL
+
+gunicorn                # Servidor de produção para Django
+
